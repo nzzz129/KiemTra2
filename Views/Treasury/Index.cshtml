@@ -1,0 +1,92 @@
+@model IEnumerable<PCM.Web.Models.Transaction>
+
+@{
+    ViewData["Title"] = "Quản lý Tài chính";
+    decimal balance = ViewBag.Balance;
+}
+
+<div class="container-fluid p-4">
+    <h2 class="text-white mb-4">Quản lý Tài chính</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card glass-card text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng Thu</h5>
+                    <h3 class="text-success">@ViewBag.TotalIncome.ToString("N0") VNĐ</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card glass-card text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng Chi</h5>
+                    <h3 class="text-danger">@ViewBag.TotalExpense.ToString("N0") VNĐ</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card glass-card text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Quỹ Hiện Tại</h5>
+                    <h3 class="@(balance < 0 ? "text-danger" : "text-primary")">@balance.ToString("N0") VNĐ</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (balance < 0)
+    {
+        <div class="alert alert-danger fw-bold text-center glow-red">
+            ⚠ CẢNH BÁO ĐỎ: QUỸ ĐANG BỊ ÂM! VUI LÒNG KIỂM TRA NGAY!
+        </div>
+    }
+
+    <div class="d-flex justify-content-between mb-3">
+        <div>
+            <a asp-action="Create" class="btn btn-primary glass-btn">➕ Thêm Giao dịch</a>
+            <a asp-action="Categories" class="btn btn-secondary glass-btn">📂 Quản lý Danh mục</a>
+        </div>
+    </div>
+
+    <div class="card glass-card">
+        <div class="card-header text-white">
+            Lịch sử Giao dịch
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-dark table-hover mb-0 bg-transparent">
+                <thead>
+                    <tr>
+                        <th>Ngày</th>
+                        <th>Nội dung</th>
+                        <th>Danh mục</th>
+                        <th>Người tạo</th>
+                        <th class="text-end">Số tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@item.Description</td>
+                            <td>
+                                @if(item.Category != null)
+                                {
+                                    <span class="badge @(item.Category.Type == PCM.Web.Models.CategoryType.Income ? "bg-success" : "bg-danger")">
+                                        @item.Category.Name
+                                    </span>
+                                }
+                            </td>
+                            <td>@item.CreatedByUser?.UserName</td>
+                            <td class="text-end @(item.Category?.Type == PCM.Web.Models.CategoryType.Income ? "text-success" : "text-danger")">
+                                @(item.Category?.Type == PCM.Web.Models.CategoryType.Expense ? "-" : "+")
+                                @item.Amount.ToString("N0")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

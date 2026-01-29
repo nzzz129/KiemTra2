@@ -1,0 +1,57 @@
+@model PCM.Web.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Hồ sơ Hội viên";
+}
+
+<div class="container p-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card glass-card text-white">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Hồ sơ Hội viên</h4>
+                    @if (User.Identity.Name == Model.UserName || User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary glass-btn btn-sm">✏ Chỉnh sửa</a>
+                    }
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                             @if (!string.IsNullOrEmpty(Model.AvatarUrl))
+                            {
+                                <img src="@Model.AvatarUrl" class="rounded-circle img-fluid border border-white mb-3" style="width: 150px; height: 150px; object-fit: cover;" alt="Avatar" />
+                            }
+                            else
+                            {
+                                <div class="rounded-circle border border-white d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 150px; height: 150px; background: rgba(255,255,255,0.2);">
+                                    <span class="display-4 text-white">@Model.UserName?.Substring(0, 1).ToUpper()</span>
+                                </div>
+                            }
+                            <div class="badge bg-warning text-dark fs-4">DUPR: @Model.DuprRank</div>
+                        </div>
+                        <div class="col-md-8">
+                            <dl class="row">
+                                <dt class="col-sm-4">Họ và Tên</dt>
+                                <dd class="col-sm-8">@Model.FullName</dd>
+
+                                <dt class="col-sm-4">Email/Username</dt>
+                                <dd class="col-sm-8">@Model.UserName</dd>
+
+                                <dt class="col-sm-4">Số điện thoại</dt>
+                                <dd class="col-sm-8">@Model.PhoneNumber</dd>
+                            </dl>
+
+                            <hr style="border-color: rgba(255,255,255,0.2);" />
+                            <h5>Lịch sử thi đấu</h5>
+                            <p class="text-white-50">Chưa có dữ liệu trận đấu.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <a asp-action="Index" class="btn btn-secondary glass-btn">⬅ Danh sách Hội viên</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

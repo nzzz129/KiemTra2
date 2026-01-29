@@ -1,0 +1,49 @@
+@model IEnumerable<PCM.Web.Models.Category>
+
+@{
+    ViewData["Title"] = "Quản lý Danh mục";
+}
+
+<div class="container p-4">
+    <h2 class="text-white mb-4">Quản lý Danh mục Thu/Chi</h2>
+
+    <p>
+        <a asp-action="CreateCategory" class="btn btn-primary glass-btn">➕ Thêm Danh mục Mới</a>
+        <a asp-action="Index" class="btn btn-secondary glass-btn">⬅ Quay lại Quỹ</a>
+    </p>
+
+    <div class="card glass-card">
+        <div class="card-body p-0">
+            <table class="table table-dark table-hover mb-0 bg-transparent">
+                <thead>
+                    <tr>
+                        <th>Tên Danh mục</th>
+                        <th>Loại</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>
+                                @if (item.Type == PCM.Web.Models.CategoryType.Income)
+                                {
+                                    <span class="badge bg-success">Thu</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Chi</span>
+                                }
+                            </td>
+                            <td>
+                                <!-- Edit/Delete links if needed -->
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

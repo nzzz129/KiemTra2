@@ -1,0 +1,44 @@
+@model PCM.Web.Models.News
+
+@{
+    ViewData["Title"] = "Đăng Tin Mới";
+}
+
+<div class="container p-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card glass-card text-white">
+                <div class="card-header">
+                    <h4>Đăng Tin Mới</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group mb-3">
+                            <label asp-for="Title" class="control-label">Tiêu đề</label>
+                            <input asp-for="Title" class="form-control glass-input" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label asp-for="Content" class="control-label">Nội dung</label>
+                            <textarea asp-for="Content" class="form-control glass-input" rows="8"></textarea>
+                            <span asp-validation-for="Content" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mb-3 form-check form-switch">
+                            <input class="form-check-input" type="checkbox" asp-for="IsPinned">
+                            <label class="form-check-label" asp-for="IsPinned">Ghim tin này lên đầu?</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="submit" value="Đăng Tin" class="btn btn-primary glass-btn" />
+                            <a asp-action="Index" class="btn btn-secondary glass-btn">Hủy</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

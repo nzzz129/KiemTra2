@@ -1,0 +1,72 @@
+@model PCM.Web.Models.Match
+
+@{
+    ViewData["Title"] = "Ghi nhận Trận đấu";
+}
+
+<div class="container p-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card glass-card text-white">
+                <div class="card-header">
+                    <h4>Ghi nhận Kết quả Trận đấu</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="MatchDate" class="control-label">Ngày thi đấu</label>
+                                <input asp-for="MatchDate" class="form-control glass-input" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                                <span asp-validation-for="MatchDate" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3 d-flex align-items-end">
+                                <div class="form-check form-switch mb-2">
+                                    <input class="form-check-input" type="checkbox" asp-for="IsRanked" checked>
+                                    <label class="form-check-label" asp-for="IsRanked">Tính điểm Rank (DUPR)?</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="WinnerId" class="control-label">Người Thắng (Winner)</label>
+                                <select asp-for="WinnerId" class="form-control glass-input" asp-items="ViewBag.UserId">
+                                    <option value="">-- Chọn người thắng --</option>
+                                </select>
+                                <span asp-validation-for="WinnerId" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="LoserId" class="control-label">Người Thua (Loser)</label>
+                                <select asp-for="LoserId" class="form-control glass-input" asp-items="ViewBag.UserId">
+                                    <option value="">-- Chọn người thua --</option>
+                                </select>
+                                <span asp-validation-for="LoserId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Description" class="control-label">Loại trận đấu</label>
+                            <input asp-for="Description" class="form-control glass-input" placeholder="Ví dụ: Đơn nam, Đôi nam-nữ..." />
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="ResultSummary" class="control-label">Tỉ số / Chi tiết</label>
+                            <input asp-for="ResultSummary" class="form-control glass-input" placeholder="Ví dụ: 11-8, 11-5" />
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary glass-btn">Lưu kết quả</button>
+                            <a asp-action="Index" class="btn btn-secondary glass-btn">Quay lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

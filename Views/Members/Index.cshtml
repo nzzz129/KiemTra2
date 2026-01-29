@@ -1,0 +1,41 @@
+@model IEnumerable<PCM.Web.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Danh sách Hội viên";
+}
+
+<div class="container p-4">
+    <h2 class="text-white mb-4">Danh sách Hội viên</h2>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card glass-card h-100 text-white">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            @if (!string.IsNullOrEmpty(item.AvatarUrl))
+                            {
+                                <img src="@item.AvatarUrl" class="rounded-circle img-thumbnail bg-transparent border-white" style="width: 100px; height: 100px; object-fit: cover;" alt="Avatar" />
+                            }
+                            else
+                            {
+                                <div class="rounded-circle border border-white d-flex align-items-center justify-content-center mx-auto" style="width: 100px; height: 100px; background: rgba(255,255,255,0.2);">
+                                    <span class="h1 mb-0">@item.UserName?.Substring(0, 1).ToUpper()</span>
+                                </div>
+                            }
+                        </div>
+                        <h5 class="card-title">@item.FullName</h5>
+                        <p class="card-text text-white-50">@item.UserName</p>
+                        <div class="badge bg-warning text-dark fs-6 mb-3">DUPR: @item.DuprRank</div>
+                        
+                        <div>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm glass-btn">📄 Hồ sơ</a>
+                            <!-- Visible mainly to Admin or self logic handled in controller/view -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

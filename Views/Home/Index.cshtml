@@ -1,0 +1,59 @@
+﻿@model IEnumerable<PCM.Web.Models.News>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="container p-4">
+    <div class="text-center text-white mb-5 animate__animated animate__fadeIn">
+        <h1 class="display-4 fw-bold">VỢT THỦ PHỐ NÚI</h1>
+        <p class="lead">Hệ thống Quản lý CLB Pickleball "Vợt Thủ Phố Núi" (PCM)</p>
+        <hr class="border-white opacity-25" />
+    </div>
+
+    <div class="row">
+        <!-- Dashboard Stats or Welcome -->
+        <div class="col-md-8">
+            <h3 class="text-white mb-3">📢 Thông báo mới nhất</h3>
+            @if (!Model.Any())
+            {
+                <div class="card glass-card">
+                    <div class="card-body">
+                        <p class="text-white-50">Hiện tại chưa có thông báo nào.</p>
+                    </div>
+                </div>
+            }
+            else
+            {
+                foreach (var item in Model)
+                {
+                    <div class="card glass-card mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title"><span class="text-warning">📌</span> @item.Title</h5>
+                            <p class="card-text text-truncate">@item.Content</p>
+                            <a asp-controller="News" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm glass-btn">Đọc thêm</a>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+
+        <div class="col-md-4">
+            <h3 class="text-white mb-3">🚀 Truy cập nhanh</h3>
+            <div class="list-group">
+                <a asp-controller="Bookings" asp-action="Index" class="list-group-item list-group-item-action glass-card text-white mb-2">
+                    📅 Đặt Sân Ngay
+                </a>
+                <a asp-controller="Matches" asp-action="Create" class="list-group-item list-group-item-action glass-card text-white mb-2">
+                    🎾 Ghi nhận Trận đấu
+                </a>
+                <a asp-controller="Treasury" asp-action="Index" class="list-group-item list-group-item-action glass-card text-white mb-2">
+                    💰 Kiểm tra Quỹ CLB
+                </a>
+                <a asp-controller="Members" asp-action="Index" class="list-group-item list-group-item-action glass-card text-white">
+                    👥 Danh sách Hội viên
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

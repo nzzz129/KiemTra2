@@ -1,0 +1,51 @@
+@model IEnumerable<PCM.Web.Models.Match>
+
+@{
+    ViewData["Title"] = "Lịch sử Trận đấu";
+}
+
+<div class="container p-4">
+    <div class="d-flex justify-content-between mb-4">
+        <h2 class="text-white">Lịch sử Trận đấu</h2>
+        <a asp-action="Create" class="btn btn-primary glass-btn">➕ Ghi nhận Trận đấu</a>
+    </div>
+
+    <div class="card glass-card">
+        <div class="card-body p-0">
+            <table class="table table-dark table-hover mb-0 bg-transparent">
+                <thead>
+                    <tr>
+                        <th>Ngày</th>
+                        <th>Loại</th>
+                        <th>Người thắng</th>
+                        <th>Người thua</th>
+                        <th>Tỉ số / Ghi chú</th>
+                        <th>Xếp hạng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.MatchDate.ToString("dd/MM/yyyy")</td>
+                            <td>@item.Description</td>
+                            <td class="text-success fw-bold">@item.Winner?.FullName</td>
+                            <td class="text-danger">@item.Loser?.FullName</td>
+                            <td>@item.ResultSummary</td>
+                            <td>
+                                @if (item.IsRanked)
+                                {
+                                    <span class="badge bg-warning text-dark">Ranked</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Friendly</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

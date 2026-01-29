@@ -1,0 +1,40 @@
+@model PCM.Web.Models.Court
+
+@{
+    ViewData["Title"] = "Thêm Sân Mới";
+}
+
+<div class="container p-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card glass-card text-white">
+                <div class="card-header">
+                    <h4>Thêm Sân Mới</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group mb-3">
+                            <label asp-for="Name" class="control-label">Tên Sân</label>
+                            <input asp-for="Name" class="form-control glass-input" placeholder="Ví dụ: Sân 1 (Trong nhà)" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label asp-for="Description" class="control-label">Mô tả</label>
+                            <textarea asp-for="Description" class="form-control glass-input" rows="3"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="submit" value="Tạo Sân" class="btn btn-primary glass-btn" />
+                            <a asp-action="Index" class="btn btn-secondary glass-btn">Hủy</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

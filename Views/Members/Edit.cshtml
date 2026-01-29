@@ -1,0 +1,52 @@
+@model PCM.Web.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Cập nhật Hồ sơ";
+}
+
+<div class="container p-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card glass-card text-white">
+                <div class="card-header">
+                    <h4>Cập nhật Hồ sơ</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="Id" />
+                        
+                        <div class="form-group mb-3">
+                            <label asp-for="FullName" class="control-label">Họ và Tên</label>
+                            <input asp-for="FullName" class="form-control glass-input" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="PhoneNumber" class="control-label">Số điện thoại</label>
+                            <input asp-for="PhoneNumber" class="form-control glass-input" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                         <div class="form-group mb-3">
+                            <label asp-for="AvatarUrl" class="control-label">URL Ảnh đại diện</label>
+                            <input asp-for="AvatarUrl" class="form-control glass-input" placeholder="https://example.com/avatar.jpg" />
+                            <span asp-validation-for="AvatarUrl" class="text-danger"></span>
+                        </div>
+
+                        <!-- DUPR Rank is generally not self-editable, so hidden or readonly here -->
+                        
+                        <div class="form-group">
+                            <input type="submit" value="Lưu thay đổi" class="btn btn-primary glass-btn" />
+                            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary glass-btn">Hủy</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
